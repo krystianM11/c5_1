@@ -1,7 +1,2 @@
-KRYSTIAN 21
-GERWAZY 21
-andrzej  67
-skolim  30
-kamil slimak 16
-jan 15 2004-12-01
-jan 50 1999-09-22
+gerwzy 12 1900-21-78
+jan 12 3000-13-12
