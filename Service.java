@@ -1,65 +1,69 @@
 
 
-                 import java.util.Collection;
-                 import java.util.ArrayList;
-                 import java.io.BufferedReader;
-                 import java.io.BufferedWriter;
-                 import java.io.FileReader;
-                 import java.io.FileWriter;
-                 import java.io.IOException;
+import java.util.Collection;
+import java.util.ArrayList;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 
-                 public class Service {
+public class Service {
 
-                     
-                     public void addStudent(Student student) throws IOException {
-                         var f = new FileWriter("db.txt", true);
-                         var b = new BufferedWriter(f);
-                         b.append(student.ToString());
-                         b.newLine();
-                         b.close();
-                     }
+    
+    public void addStudent(Student student) throws IOException {
+        var f = new FileWriter("db.txt", true);
+        var b = new BufferedWriter(f);
+        b.append(student.ToString());
+        b.newLine();
+        b.close();
+    }
 
-                     
-                     public Collection<Student> getStudents() throws IOException {
-                         var ret = new ArrayList<Student>();
-                         var f = new FileReader("db.txt");
-                         var reader = new BufferedReader(f);
-                         String line = "";
+    
+    public Collection<Student> getStudents() throws IOException {
+        var ret = new ArrayList<Student>();
+        var f = new FileReader("db.txt");
+        var reader = new BufferedReader(f);
+        String line;
 
-                         while (true) {
-                             line = reader.readLine();
-                             if (line == null)
-                                 break;
-                             ret.add(Student.Parse(line));
-                         }
+        while ((line = reader.readLine()) != null) {
+            if (line.trim().isEmpty()) {
+                
+                continue;
+            }
+            Student st = Student.Parse(line);
+            ret.add(st);
+        }
 
-                         reader.close();
-                         return ret;
-                     }
+        reader.close();
+        return ret;
+    }
 
+    
+    public Student findStudentByName(String name) {
+        try {
+            var f = new FileReader("db.txt");
+            var reader = new BufferedReader(f);
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                if (line.trim().isEmpty()) {
                     
-                     public Student findStudentByName(String name) {
-                         try {
-                             var f = new FileReader("db.txt");
-                             var reader = new BufferedReader(f);
-                             String line;
+                    continue;
+                }
 
-                             while ((line = reader.readLine()) != null) {
-                                 Student st = Student.Parse(line);
+                Student st = Student.Parse(line);
+                if (st.GetName().equalsIgnoreCase(name)) {
+                    reader.close();
+                    return st;
+                }
+            }
 
-                                
-                                 if (st.GetName().equalsIgnoreCase(name)) {
-                                     reader.close();
-                                     return st;
-                                 }
-                             }
+            reader.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
-                             reader.close();
-
-                         } catch (IOException e) {
-                             e.printStackTrace();
-                         }
-
-                         return null; 
-                     }
-                 }
+        return null;  
+    }
+}

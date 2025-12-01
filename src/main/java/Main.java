@@ -26,6 +26,7 @@ class Main {
                 System.out.println("1. Dodaj studenta");
                 System.out.println("2. Wypisz wszystkich studentów");
                 System.out.println("3. Wyjście");
+                System.out.println("4. Wyszukaj studenta po imieniu");
                 System.out.print("Wybierz opcję: ");
 
                 int option = input.nextInt();
@@ -64,6 +65,18 @@ class Main {
                         input.close();
                         return;
 
+                    case 4:
+                        System.out.println("Podaj imię studenta do wyszukania:");
+                        String searchName = input.nextLine();
+
+                        Student found = s.findStudentByName(searchName);
+                        if (found == null) {
+                            System.out.println("Nie znaleziono studenta o imieniu: " + searchName);
+                        } else {
+                            System.out.println("Znaleziono: " + found.ToString());
+                        }
+                        break;
+
                     default:
                         System.out.println("Nieprawidłowa opcja.");
                 }
@@ -74,5 +87,3 @@ class Main {
         }
     }
 }
-
-    
