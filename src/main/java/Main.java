@@ -14,22 +14,55 @@ class Main {
     public static void main(String[] args) {
         try {
             Scanner input = new Scanner(System.in);
-
-            System.out.println("Podaj imię studenta:");
-            String name = input.nextLine();
-
-            System.out.println("Podaj wiek studenta:");
-            int age = input.nextInt();
-
             Service s = new Service();
-            s.addStudent(new Student(name, age));
 
-            var students = s.getStudents();
-            for (Student current : students) {
-                System.out.println(current.toString());
+            while (true) {
+                System.out.println("\n--- MENU ---");
+                System.out.println("1. Dodaj studenta");
+                System.out.println("2. Wypisz wszystkich studentów");
+                System.out.println("3. Wyjście");
+                System.out.print("Wybierz opcję: ");
+
+                int option = input.nextInt();
+                input.nextLine(); // czyszczenie bufora
+
+                switch (option) {
+
+                    case 1:
+                        System.out.println("Podaj imię studenta:");
+                        String name = input.nextLine();
+
+                        System.out.println("Podaj wiek studenta:");
+                        int age = input.nextInt();
+                        input.nextLine();
+
+                        System.out.println("Podaj datę urodzenia (YYYY-MM-DD):");
+                        String birthDate = input.nextLine();
+
+                        s.addStudent(new Student(name, age, birthDate));
+                        System.out.println("Dodano studenta.");
+                        break;
+
+                    case 2:
+                        var students = s.getStudents();
+                        if (students.isEmpty()) {
+                            System.out.println("Brak studentów.");
+                        } else {
+                            for (Student st : students) {
+                                System.out.println(st.ToString());
+                            }
+                        }
+                        break;
+
+                    case 3:
+                        System.out.println("Zakończono program.");
+                        input.close();
+                        return;
+
+                    default:
+                        System.out.println("Nieprawidłowa opcja.");
+                }
             }
-
-            input.close();
 
         } catch (IOException e) {
             e.printStackTrace();
