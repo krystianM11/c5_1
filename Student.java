@@ -1,8 +1,10 @@
+
+
 public class Student {
 
     private String Name;
     private int Age;
-    private String BirthDate; // NOWE POLE
+    private String BirthDate; 
 
     public Student(String name, int age, String birthDate) {
         Name = name;

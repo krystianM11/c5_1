@@ -7,6 +7,11 @@ Kod bazowy programu Commit4_0:
 • Klasa Student reprezentuje pojedynczego studenta (Imię, Wiek).
 */
 
+
+
+
+
+
 import java.io.IOException;
 import java.util.Scanner;
 
@@ -24,7 +29,7 @@ class Main {
                 System.out.print("Wybierz opcję: ");
 
                 int option = input.nextInt();
-                input.nextLine(); // czyszczenie bufora
+                input.nextLine(); 
 
                 switch (option) {
 
@@ -69,3 +74,5 @@ class Main {
         }
     }
 }
+
+    
